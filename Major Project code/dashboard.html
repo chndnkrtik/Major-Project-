@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Financial Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="navbar">
+                <div class="logo">
+                    <i class="fas fa-wallet"></i>
+                    <span>Financial Tracker</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="active" data-page="dashboard"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="#" data-page="transactions"><i class="fas fa-exchange-alt"></i> Transactions</a>
+                    <a href="#" data-page="reports"><i class="fas fa-chart-pie"></i> Reports</a>
+                    <a href="#" data-page="ai-assistant"><i class="fas fa-robot"></i> AI Assistant</a>
+                    <a href="#" data-page="settings"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+                <div class="user-menu">
+                    <span id="user-greeting">Welcome, User!</span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="page active" id="dashboard-page">
+                <div class="summary">
+                    <div class="summary-card income">
+                        <i class="fas fa-arrow-circle-up"></i>
+                        <h3>Total Income</h3>
+                        <div class="summary-value" id="total-income">$0.00</div>
+                        <div class="summary-label">Current Month</div>
+                    </div>
+                    <div class="summary-card expenses">
+                        <i class="fas fa-arrow-circle-down"></i>
+                        <h3>Total Expenses</h3>
+                        <div class="summary-value" id="total-expenses">$0.00</div>
+                        <div class="summary-label">Current Month</div>
+                    </div>
+                    <div class="summary-card balance">
+                        <i class="fas fa-wallet"></i>
+                        <h3>Balance</h3>
+                        <div class="summary-value" id="balance">$0.00</div>
+                        <div class="summary-label">Current Month</div>
+                    </div>
+                    <div class="summary-card budget">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>Monthly Budget</h3>
+                        <div class="summary-value" id="monthly-budget">$0.00</div>
+                        <div class="summary-label">Remaining: <span id="budget-remaining">$0.00</span></div>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-exchange-alt"></i>
+                        <div class="stat-value" id="total-transactions">0</div>
+                        <div class="stat-label">Total Transactions</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calculator"></i>
+                        <div class="stat-value" id="avg-expense">$0.00</div>
+                        <div class="stat-label">Avg. Expense</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="stat-value" id="largest-expense">$0.00</div>
+                        <div class="stat-label">Largest Expense</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-piggy-bank"></i>
+                        <div class="stat-value" id="savings-rate">0%</div>
+                        <div class="stat-label">Savings Rate</div>
+                        <div class="trend" id="savings-trend"></div>
+                    </div>
+                </div>
+                
+                <div class="dashboard">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-plus-circle"></i> Add Transaction</h2>
+                        </div>
+                        <form id="transaction-form">
+                            <div class="form-group">
+                                <label for="transaction-description">Description</label>
+                                <input type="text" id="transaction-description" placeholder="Enter description" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="transaction-amount">Amount ($)</label>
+                                <input type="number" id="transaction-amount" placeholder="Enter amount" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="transaction-type">Type</label>
+                                <select id="transaction-type" required>
+                                    <option value="income">Income</option>
+                                    <option value="expense">Expense</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="transaction-category">Category</label>
+                                <select id="transaction-category" required>
+                                    <option value="salary">Salary</option>
+                                    <option value="business">Business</option>
+                                    <option value="investment">Investment</option>
+                                    <option value="food">Food</option>
+                                    <option value="housing">Housing</option>
+                                    <option value="transportation">Transportation</option>
+                                    <option value="utilities">Utilities</option>
+                                    <option value="entertainment">Entertainment</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="education">Education</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="transaction-date">Date</label>
+                                <input type="date" id="transaction-date" required>
+                            </div>
+                            <button type="submit">Add Transaction</button>
+                        </form>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-chart-pie"></i> Expense Breakdown</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="expense-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-history"></i> Recent Transactions</h2>
+                        <a href="#" class="view-all" data-page="transactions">View All</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="recent-transactions-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-transactions-body">
+                                <!-- Recent transactions will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="page" id="transactions-page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-history"></i> Transaction History</h2>
+                        <div class="header-actions">
+                            <button id="export-btn" class="btn-secondary">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button id="clear-all" class="btn-danger">
+                                <i class="fas fa-trash"></i> Clear All
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label>Type:</label>
+                            <select id="filter-type">
+                                <option value="all">All</option>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Category:</label>
+                            <select id="filter-category">
+                                <option value="all">All</option>
+                                <option value="salary">Salary</option>
+                                <option value="food">Food</option>
+                                <option value="housing">Housing</option>
+                                <option value="transportation">Transportation</option>
+                                <option value="utilities">Utilities</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="education">Education</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Date Range:</label>
+                            <input type="date" id="filter-start-date">
+                            <span>to</span>
+                            <input type="date" id="filter-end-date">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="transaction-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaction-list">
+                                <!-- Transactions will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="page" id="reports-page">
+                <div class="charts-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-chart-bar"></i> Monthly Comparison</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="monthly-comparison-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-chart-pie"></i> Income vs Expenses</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="income-expense-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+           
+            </div>
+            
+            <!-- AI Assistant Page -->
+            <div class="page" id="ai-assistant-page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-robot"></i> AI Financial Assistant</h2>
+                        <p>Get personalized financial advice and insights powered by OpenAI</p>
+                    </div>
+                    
+                    <div class="ai-container">
+                        <div class="ai-sidebar">
+                            <div class="ai-quick-actions">
+                                <h3>Quick Actions</h3>
+                                <button class="ai-quick-btn" onclick="askAI('Analyze my spending patterns')">
+                                    <i class="fas fa-chart-pie"></i> Analyze Spending
+                                </button>
+                                <button class="ai-quick-btn" onclick="askAI('Give me tips to save money')">
+                                    <i class="fas fa-piggy-bank"></i> Saving Tips
+                                </button>
+                                <button class="ai-quick-btn" onclick="askAI('Review my budget and suggest improvements')">
+                                    <i class="fas fa-bullseye"></i> Budget Review
+                                </button>
+                                <button class="ai-quick-btn" onclick="askAI('What are good investment strategies for my situation?')">
+                                    <i class="fas fa-chart-line"></i> Investment Advice
+                                </button>
+                                <button class="ai-quick-btn" onclick="askAI('How can I reduce my expenses?')">
+                                    <i class="fas fa-money-bill-wave"></i> Reduce Expenses
+                                </button>
+                                <button class="ai-quick-btn" onclick="askAI('Create a financial plan for me')">
+                                    <i class="fas fa-clipboard-list"></i> Financial Plan
+                                </button>
+                            </div>
+                            
+                            <div class="ai-settings">
+                                <h3>AI Settings</h3>
+                                <div class="setting-item">
+                                    <label for="ai-model">AI Model:</label>
+                                    <select id="ai-model">
+                                        <option value="gpt-3.5-turbo">GPT-3.5 Turbo (Faster)</option>
+                                        <option value="gpt-4">GPT-4 (More Advanced)</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="ai-temperature">Creativity:</label>
+                                    <div class="slider-container">
+                                        <input type="range" id="ai-temperature" min="0" max="1" step="0.1" value="0.7">
+                                        <span id="temp-value">0.7</span>
+                                    </div>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="api-key">OpenAI API Key:</label>
+                                    <div class="api-key-container">
+                                        <input type="password" id="api-key" placeholder="Enter your API key">
+                                        <button onclick="saveApiKey()" class="btn-secondary">Save</button>
+                                    </div>
+                                    <small><a href="https://platform.openai.com/api-keys" target="_blank">Get your API key</a></small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-chat-container">
+                            <div class="ai-chat-header">
+                                <h3>Financial Assistant</h3>
+                                <div class="ai-status" id="ai-status">Ready</div>
+                            </div>
+                            
+                            <div class="ai-chat-messages" id="ai-chat-messages">
+                                <div class="ai-message ai-assistant-message">
+                                    <div class="message-avatar">AI</div>
+                                    <div class="message-content">
+                                        <p>Hello! I'm your AI financial assistant. I can help you analyze your spending, provide saving tips, review your budget, and offer personalized financial advice. How can I assist you today?</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="ai-chat-input">
+                                <textarea id="ai-user-input" placeholder="Ask me anything about your finances..."></textarea>
+                                <button id="ai-send-btn" onclick="sendMessage()">
+                                    <i class="fas fa-paper-plane"></i> Send
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="page" id="settings-page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-user-cog"></i> Account Settings</h2>
+                    </div>
+                    <form id="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-name">Full Name</label>
+                                <input type="text" id="profile-name" placeholder="Enter your name" value="Charden">
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-email">Email</label>
+                                <input type="email" id="profile-email" placeholder="Enter your email">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-currency">Preferred Currency</label>
+                                <select id="profile-currency">
+                                    <option value="USD">USD ($)</option>
+                                    <option value="EUR">EUR (€)</option>
+                                    <option value="GBP">GBP (£)</option>
+                                    <option value="JPY">JPY (¥)</option>
+                                    <option value="CAD">CAD ($)</option>
+                                    <option value="AUD">AUD ($)</option>
+                                    <option value="RUP">RUP (₹)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-budget">Monthly Budget</label>
+                                <input type="number" id="profile-budget" placeholder="Enter your monthly budget" step="0.01" value="1000">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-success">
+                            <i class="fas fa-save"></i>
+                            Save Profile
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-palette"></i> Appearance</h2>
+                    </div>
+                    <div class="settings-group">
+                        <div class="setting-item">
+                            <div class="toggle-label">
+                                <span>Theme</span>
+                                <small>Choose between light and dark mode</small>
+                            </div>
+                            <select id="profile-theme">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="auto">Auto (System)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="toggle-label">
+                                <span>Chart Style</span>
+                                <small>Customize how your charts appear</small>
+                            </div>
+                            <select id="profile-chart-style">
+                                <option value="default">Default</option>
+                                <option value="minimal">Minimal</option>
+                                <option value="colorful">Colorful</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-bell"></i> Notifications</h2>
+                    </div>
+                    <div class="settings-group">
+                        <div class="setting-item toggle-item">
+                            <div class="toggle-label">
+                                <span>Budget Alerts</span>
+                                <small>Get notified when approaching budget limits</small>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="notify-budget" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item toggle-item">
+                            <div class="toggle-label">
+                                <span>Weekly Reports</span>
+                                <small>Receive weekly financial summaries</small>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="notify-weekly" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item toggle-item">
+                            <div class="toggle-label">
+                                <span>Large Transactions</span>
+                                <small>Alert for transactions above $500</small>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="notify-large">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-database"></i> Data Management</h2>
+                    </div>
+                    <div class="settings-group">
+                        <div class="setting-item">
+                            <div class="toggle-label">
+                                <span>Export Data</span>
+                                <small>Download your financial data as CSV</small>
+                            </div>
+                            <button id="export-data" class="btn-secondary">
+                                <i class="fas fa-download"></i> Export All Data
+                            </button>
+                        </div>
+                        <div class="setting-item">
+                            <div class="toggle-label">
+                                <span>Import Data</span>
+                                <small>Import transactions from CSV file</small>
+                            </div>
+                            <button id="import-data" class="btn-secondary">
+                                <i class="fas fa-upload"></i> Import Data
+                            </button>
+                        </div>
+                        <div class="setting-item">
+                            <div class="toggle-label">
+                                <span>Reset Data</span>
+                                <small>Permanently delete all your data</small>
+                            </div>
+                            <button id="reset-data" class="btn-danger">
+                                <i class="fas fa-trash"></i> Reset All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>
